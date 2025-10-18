@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aylıq Büdcə</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-toggle {
+            background: #667eea;
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .dark-toggle:active {
+            transform: scale(0.9);
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body.dark-mode .container {
+            background: #0f3460;
+            color: #e6e6e6;
+        }
+
+        body.dark-mode h1 {
+            color: #FFD700;
+        }
+
+        body.dark-mode .card {
+            background: #1a1a2e;
+        }
+
+        body.dark-mode .input-row {
+            background: #16213e;
+        }
+
+        body.dark-mode .input-row label {
+            color: #e6e6e6;
+        }
+
+        body.dark-mode .input-row input {
+            background: #0f3460;
+            color: #e6e6e6;
+            border-color: #555;
+        }
+
+        body.dark-mode .date-input,
+        body.dark-mode .target-input {
+            background: #1a1a2e;
+            color: #e6e6e6;
+            border-color: #555;
+        }
+
+        body.dark-mode .stats-box {
+            background: #1a1a2e;
+        }
+
+        body.dark-mode .stats-title {
+            color: #FFD700;
+        }
+
+        body.dark-mode .stat-item {
+            background: #16213e;
+            color: #e6e6e6;
+            border-left-color: #FFD700;
+        }
+
+        body.dark-mode .target-progress {
+            background: #1a1a2e;
+        }
+
+        body.dark-mode .progress-bar-container {
+            background: #16213e;
+        }
+
+        body.dark-mode .chart-container {
+            background: #1a1a2e;
+        }
+
+        body.dark-mode .bar-label {
+            color: #e6e6e6;
+        }
+
+        body.dark-mode .card-title {
+            color: #FFD700;
+        }
+
+        body.dark-mode #targetText {
+            color: #e6e6e6;
+        }
+
+        .date-target-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .date-input, .target-input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            background: #f8f9fa;
+        }
+
+        .date-input:focus, .target-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 3px solid transparent;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                border-color: #FFD700;
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+            33% {
+                border-color: #FFFFFF;
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+            66% {
+                border-color: #333333;
+                box-shadow: 0 0 10px rgba(51, 51, 51, 0.5);
+            }
+        }
+
+        .card-title {
+            color: #667eea;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .input-row label {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .input-row input {
+            width: 120px;
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: right;
+            transition: all 0.3s;
+        }
+
+        .input-row input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-row.big {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .positive {
+            color: #90EE90 !important;
+        }
+
+        .negative {
+            color: #FF6B6B !important;
+        }
+
+        /* Statistika */
+        .stats-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .stats-title {
+            color: #667eea;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        /* Hədəf */
+        .target-progress {
+            margin-top: 20px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .progress-bar-container {
+            background: #ddd;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #90EE90, #667eea);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Diaqram */
+        .chart-container {
+            margin-top: 20px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .chart {
+            display: flex;
+            gap: 10px;
+            height: 200px;
+            align-items: flex-end;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, #667eea, #764ba2);
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            padding: 10px;
+            transition: all 0.5s;
+        }
+
+        .bar-label {
+            margin-top: 10px;
+            font-size: 14px;
+            text-align: center;
+            color: #555;
+        }
+
+        /* Xəbərdarlıq */
+        .alert {
+            background: #ff4444;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            animation: shake 0.5s;
+            display: none;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Popup */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            max-width: 90%;
+            width: 400px;
+            z-index: 1001;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translate(-50%, -60%);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%);
+                opacity: 1;
+            }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .popup-close:hover {
+            background: #cc0000;
+            transform: rotate(90deg);
+        }
+
+        .popup-content {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .popup-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .popup-content p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Saxla düyməsi */
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .save-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 600px) {
+            .input-row input {
+                width: 100px;
+            }
+            .popup {
+                width: 85%;
+                padding: 25px;
+            }
+            .date-target-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            💰 Aylıq Büdcə
+            <button class="dark-toggle" onclick="toggleDarkMode()" id="darkBtn">🌙</button>
+        </h1>
+
+        <!-- Tarix və Hədəf -->
+        <div class="date-target-section">
+            <input type="month" class="date-input" id="budgetMonth" onchange="saveData()">
+            <input type="number" class="target-input" id="targetAmount" placeholder="Hədəf məbləğ (₼)" oninput="calc()">
+        </div>
+
+        <!-- Gəlirlər -->
+        <div class="card">
+            <div class="card-title">📈 Gəlirlər</div>
+            <div class="input-row">
+                <label>Əmək haqqı</label>
+                <input type="number" id="salary" value="0" oninput="calc()">
+            </div>
+            <div class="input-row">
+                <label>Digər gəlir</label>
+                <input type="number" id="income" value="0" oninput="calc()">
+            </div>
+        </div>
+
+        <!-- Kommunal -->
+        <div class="card">
+            <div class="card-title">🏠 Kommunal</div>
+            <div class="input-row">
+                <label>Qaz</label>
+                <input type="number" id="gas" value="0" oninput="calc()">
+            </div>
+            <div class="input-row">
+                <label>Su</label>
+                <input type="number" id="water" value="0" oninput="calc()">
+            </div>
+            <div class="input-row">
+                <label>İşıq</label>
+                <input type="number" id="electric" value="0" oninput="calc()">
+            </div>
+        </div>
+
+        <!-- Kreditlər -->
+        <div class="card">
+            <div class="card-title">💳 Aylıq Kreditlər</div>
+            <div class="input-row">
+                <label>Kredit 1</label>
+                <input type="number" id="credit1" value="0" oninput="calc()">
+            </div>
+            <div class="input-row">
+                <label>Kredit 2</label>
+                <input type="number" id="credit2" value="0" oninput="handleCredit2(this)">
+            </div>
+            <div class="input-row">
+                <label>Kredit 3</label>
+                <input type="number" id="credit3" value="0" oninput="calc()">
+            </div>
+            <div class="input-row">
+                <label>Kredit 4</label>
+                <input type="number" id="credit4" value="0" oninput="calc()">
+            </div>
+            <div class="input-row">
+                <label>Kredit 5</label>
+                <input type="number" id="credit5" value="0" oninput="calc()">
+            </div>
+            <div class="input-row">
+                <label>Kredit 6</label>
+                <input type="number" id="credit6" value="0" oninput="calc()">
+            </div>
+        </div>
+
+        <!-- Digər Xərclər -->
+        <div class="card">
+            <div class="card-title">🛒 Digər Xərclər</div>
+            <div class="input-row">
+                <label>Yemək</label>
+                <input type="number" id="food" value="0" oninput="calc()">
+            </div>
+            <div class="input-row">
+                <label>Nəqliyyat</label>
+                <input type="number" id="transport" value="0" oninput="calc()">
+            </div>
+            <div class="input-row">
+                <label>Digər</label>
+                <input type="number" id="other" value="0" oninput="calc()">
+            </div>
+        </div>
+
+        <!-- Xəbərdarlıq -->
+        <div class="alert" id="alert">
+            ⚠️ DİQQƏT! Xərcləriniz gəlirinizdən çoxdur!
+        </div>
+
+        <!-- Nəticələr -->
+        <div class="result-box">
+            <div class="result-row">
+                <span>Ümumi Gəlir:</span>
+                <span id="totalIncome">0 ₼</span>
+            </div>
+            <div class="result-row">
+                <span>Ümumi Xərc:</span>
+                <span id="totalExpense">0 ₼</span>
+            </div>
+            <div class="result-row big">
+                <span>Qalıq:</span>
+                <span id="balance">0 ₼</span>
+            </div>
+            <div class="result-row" style="margin-top: 20px; padding-top: 20px; border-top: 2px solid rgba(255,255,255,0.3);">
+                <span>İllik Gəlir:</span>
+                <span id="yearIncome">0 ₼</span>
+            </div>
+            <div class="result-row">
+                <span>İllik Xərc:</span>
+                <span id="yearExpense">0 ₼</span>
+            </div>
+        </div>
+
+        <!-- Hədəf Progress -->
+        <div class="target-progress" id="targetProgress" style="display: none;">
+            <div class="stats-title">🎯 Hədəf Vəziyyəti</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar">0%</div>
+            </div>
+            <p style="margin-top: 10px; text-align: center; color: #555;" id="targetText"></p>
+        </div>
+
+        <!-- Statistika -->
+        <div class="stats-box">
+            <div class="stats-title">📊 Statistika</div>
+            <div class="stat-item">
+                <span>Ən böyük xərc:</span>
+                <span id="maxExpense">-</span>
+            </div>
+            <div class="stat-item">
+                <span>Kommunal faizi:</span>
+                <span id="utilityPercent">0%</span>
+            </div>
+            <div class="stat-item">
+                <span>Kredit faizi:</span>
+                <span id="creditPercent">0%</span>
+            </div>
+            <div class="stat-item">
+                <span>Yığım faizi:</span>
+                <span id="savingPercent">0%</span>
+            </div>
+        </div>
+
+        <!-- Diaqram -->
+        <div class="chart-container">
+            <div class="stats-title">📈 Xərc Diaqramı</div>
+            <div class="chart">
+                <div style="flex: 1;">
+                    <div class="bar" id="barUtility" style="height: 0%;">
+                        <span id="barUtilityValue">0</span>
+                    </div>
+                    <div class="bar-label">Kommunal</div>
+                </div>
+                <div style="flex: 1;">
+                    <div class="bar" id="barCredit" style="height: 0%;">
+                        <span id="barCreditValue">0</span>
+                    </div>
+                    <div class="bar-label">Kreditlər</div>
+                </div>
+                <div style="flex: 1;">
+                    <div class="bar" id="barOther" style="height: 0%;">
+                        <span id="barOtherValue">0</span>
+                    </div>
+                    <div class="bar-label">Digər</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saxla düyməsi -->
+        <button class="save-btn" onclick="saveData()">💾 Məlumatları Saxla</button>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup-overlay" id="popupOverlay" onclick="closePopup()">
+        <div class="popup" onclick="event.stopPropagation()">
+            <button class="popup-close" onclick="closePopup()">✕</button>
+            <div class="popup-content">
+                <h2>⚠️ Diqqət!</h2>
+                <p>Pay atonnan bu qədər kredit olar Ala??</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let audioContext;
+        let hasInteracted = false;
+        let popupShown = false;
+        let lastCredit2Value = 0;
+
+        // Səhifə yükləndikdə məlumatları yüklə
+        window.onload = function() {
+            loadData();
+            loadDarkMode();
+            
+            // Cari ayı təyin et
+            const now = new Date();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            document.getElementById('budgetMonth').value = `${year}-${month}`;
+        };
+
+        // Dark Mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('darkBtn').textContent = isDark ? '☀️' : '🌙';
+            sessionStorage.setItem('darkMode', isDark);
+        }
+
+        function loadDarkMode() {
+            const isDark = sessionStorage.getItem('darkMode') === 'true';
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('darkBtn').textContent = '☀️';
+            }
+        }
+
+        // Mobil üçün səs hazırlığı
+        document.addEventListener('touchstart', function initAudio() {
+            if (!hasInteracted) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                hasInteracted = true;
+            }
+        }, { once: true });
+
+        document.addEventListener('click', function initAudio() {
+            if (!hasInteracted) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                hasInteracted = true;
+            }
+        }, { once: true });
+
+        function playClick() {
+            try {
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } catch (e) {
+                console.log('Səs çalına bilmədi');
+            }
+        }
+
+        function handleCredit2(input) {
+            const value = parseFloat(input.value) || 0;
+            if (value > 0 && value !== lastCredit2Value && !popupShown) {
+                showPopup();
+                lastCredit2Value = value;
+            }
+            calc();
+        }
+
+        function showPopup() {
+            document.getElementById('popupOverlay').style.display = 'block';
+            popupShown = true;
+        }
+
+        function closePopup() {
+            document.getElementById('popupOverlay').style.display = 'none';
+            popupShown = false;
+        }
+
+        function calc() {
+            playClick();
+
+            // Gəlirlər
+            const salary = parseFloat(document.getElementById('salary').value) || 0;
+            const income = parseFloat(document.getElementById('income').value) || 0;
+            const totalIncome = salary + income;
+
+            // Xərclər
+            const gas = parseFloat(document.getElementById('gas').value) || 0;
+            const water = parseFloat(document.getElementById('water').value) || 0;
+            const electric = parseFloat(document.getElementById('electric').value) || 0;
+            const utilityTotal = gas + water + electric;
+
+            const credit1 = parseFloat(document.getElementById('credit1').value) || 0;
+            const credit2 = parseFloat(document.getElementById('credit2').value) || 0;
+            const credit3 = parseFloat(document.getElementById('credit3').value) || 0;
+            const credit4 = parseFloat(document.getElementById('credit4').value) || 0;
+            const credit5 = parseFloat(document.getElementById('credit5').value) || 0;
+            const credit6 = parseFloat(document.getElementById('credit6').value) || 0;
+            const creditTotal = credit1 + credit2 + credit3 + credit4 + credit5 + credit6;
+
+            const food = parseFloat(document.getElementById('food').value) || 0;
+            const transport = parseFloat(document.getElementById('transport').value) || 0;
+            const other = parseFloat(document.getElementById('other').value) || 0;
+            const otherTotal = food + transport + other;
+
+            const totalExpense = utilityTotal + creditTotal + otherTotal;
+            const balance = totalIncome - totalExpense;
+
+            // Göstər
+            document.getElementById('totalIncome').textContent = totalIncome.toFixed(0) + ' ₼';
+            document.getElementById('totalExpense').textContent = totalExpense.toFixed(0) + ' ₼';
+            document.getElementById('balance').textContent = balance.toFixed(0) + ' ₼';
+            document.getElementById('yearIncome').textContent = (totalIncome * 12).toFixed(0) + ' ₼';
+            document.getElementById('yearExpense').textContent = (totalExpense * 12).toFixed(0) + ' ₼';
+
+            // Rəng
+            const balanceEl = document.getElementById('balance');
+            if (balance > 0) {
+                balanceEl.className = 'positive';
+            } else if (balance < 0) {
+                balanceEl.className = 'negative';
+            } else {
+                balanceEl.className = '';
+            }
+
+            // Xəbərdarlıq
+            const alertBox = document.getElementById('alert');
+            if (balance < 0) {
+                alertBox.style.display = 'block';
+            } else {
+                alertBox.style.display = 'none';
+            }
+
+            // Statistika
+            const expenses = [
+                {name: 'Kommunal', value: utilityTotal},
+                {name: 'Kreditlər', value: creditTotal},
+                {name: 'Yemək', value: food},
+                {name: 'Nəqliyyat', value: transport},
+                {name: 'Digər', value: other}
+            ];
+            
+            const maxExp = expenses.reduce((max, exp) => exp.value > max.value ? exp : max, expenses[0]);
+            document.getElementById('maxExpense').textContent = maxExp.name + ' - ' + maxExp.value.toFixed(0) + ' ₼';
+
+            if (totalExpense > 0) {
+                document.getElementById('utilityPercent').textContent = ((utilityTotal / totalExpense) * 100).toFixed(1) + '%';
+                document.getElementById('creditPercent').textContent = ((creditTotal / totalExpense) * 100).toFixed(1) + '%';
+            }
+
+            if (totalIncome > 0) {
+                document.getElementById('savingPercent').textContent = ((balance / totalIncome) * 100).toFixed(1) + '%';
+            }
+
+            // Diaqram
+            const maxValue = Math.max(utilityTotal, creditTotal, otherTotal, 1);
+            document.getElementById('barUtility').style.height = ((utilityTotal / maxValue) * 100) + '%';
+            document.getElementById('barCredit').style.height = ((creditTotal / maxValue) * 100) + '%';
+            document.getElementById('barOther').style.height = ((otherTotal / maxValue) * 100) + '%';
+            
+            document.getElementById('barUtilityValue').textContent = utilityTotal.toFixed(0);
+            document.getElementById('barCreditValue').textContent = creditTotal.toFixed(0);
+            document.getElementById('barOtherValue').textContent = otherTotal.toFixed(0);
+
+            // Hədəf
+            const target = parseFloat(document.getElementById('targetAmount').value) || 0;
+            if (target > 0) {
+                document.getElementById('targetProgress').style.display = 'block';
+                const progress = Math.min((balance / target) * 100, 100);
+                document.getElementById('progressBar').style.width = progress + '%';
+                document.getElementById('progressBar').textContent = progress.toFixed(0) + '%';
+                
+                const remaining = target - balance;
+                if (remaining > 0) {
+                    document.getElementById('targetText').textContent = `Hədəfə qədər: ${remaining.toFixed(0)} ₼`;
+                } else {
+                    document.getElementById('targetText').textContent = `🎉 Təbriklər! Hədəfə çatdınız!`;
+                }
+            } else {
+                document.getElementById('targetProgress').style.display = 'none';
+            }
+
+            saveData();
+        }
+
+        function saveData() {
+            const data = {
+                month: document.getElementById('budgetMonth').value,
+                target: document.getElementById('targetAmount').value,
+                salary: document.getElementById('salary').value,
+                income: document.getElementById('income').value,
+                gas: document.getElementById('gas').value,
+                water: document.getElementById('water').value,
+                electric: document.getElementById('electric').value,
+                credit1: document.getElementById('credit1').value,
+                credit2: document.getElementById('credit2').value,
+                credit3: document.getElementById('credit3').value,
+                credit4: document.getElementById('credit4').value,
+                credit5: document.getElementById('credit5').value,
+                credit6: document.getElementById('credit6').value,
+                food: document.getElementById('food').value,
+                transport: document.getElementById('transport').value,
+                other: document.getElementById('other').value
+            };
+            
+            const budgetData = {};
+            Object.keys(data).forEach(key => {
+                budgetData[key] = data[key];
+            });
+            
+            // Məlumatları yaddaşda saxla (sessionStorage)
+            for (let key in budgetData) {
+                sessionStorage.setItem(key, budgetData[key]);
+            }
+        }
+
+        function loadData() {
+            const fields = ['month', 'target', 'salary', 'income', 'gas', 'water', 'electric', 
+                          'credit1', 'credit2', 'credit3', 'credit4', 'credit5', 'credit6',
+                          'food', 'transport', 'other'];
+            
+            fields.forEach(field => {
+                const value = sessionStorage.getItem(field);
+                if (value) {
+                    const el = document.getElementById(field === 'month' ? 'budgetMonth' : field === 'target' ? 'targetAmount' : field);
+                    if (el) el.value = value;
+                }
+            });
+            
+            calc();
+        }
+
+        calc();
+    </script>
+</body>
+</html>
